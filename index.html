@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Responsive Project</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --primary: #2563eb;
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container{
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .title h1{
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .title p{
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chips{
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .chip{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    /* Layout: phone default */
+    .grid{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card{
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .card h2{
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .muted{
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .row{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .input, .select{
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      outline: none;
+    }
+
+    .btns{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn{
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn.primary{
+      border: none;
+      background: var(--primary);
+    }
+
+    .btn.danger{
+      border: none;
+      background: var(--danger);
+    }
+
+    .list{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .task{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.25);
+    }
+
+    .task .left{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .task input[type="checkbox"]{
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .task .text{
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .task .name{
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .task .meta{
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge{
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .badge.ok{
+      border-color: rgba(34,197,94,0.35);
+      color: #86efac;
+    }
+
+    .badge.wait{
+      border-color: rgba(37,99,235,0.35);
+      color: #93c5fd;
+    }
+
+    .log{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.25);
+      color: var(--muted);
+      font-size: 12px;
+      white-space: pre-wrap;
+      min-height: 120px;
+    }
+
+    /* Tablet: 2 columns */
+    @media (min-width: 768px){
+      body{ padding: 24px; }
+      .title h1{ font-size: 26px; }
+      .grid{ grid-template-columns: 1fr 1fr; }
+      .row{ grid-template-columns: 1fr 1fr; }
+      .btns{ grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Desktop: 3 columns */
+    @media (min-width: 1024px){
+      .grid{ grid-template-columns: 1fr 1fr 1fr; }
+      .btns{ grid-template-columns: 1fr 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="title">
+        <h1>Mini Responsive Project</h1>
+        <p>1 fayl: HTML + CSS + JS (telefon / iPad / desktop)</p>
+      </div>
+      <div class="chips">
+        <div class="chip" id="screenChip">Screen: ...</div>
+        <div class="chip" id="colChip">Grid: ...</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- CARD 1 -->
+      <div class="card">
+        <h2>Task qo‘shish</h2>
+        <p class="muted">Oddiy mini “to-do” app. LocalStorage bilan saqlanadi.</p>
+
+        <div class="row">
+          <input class="input" id="taskName" placeholder="Masalan: Django o‘rganish" />
+          <select class="select" id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="btns">
+          <button class="btn primary" id="addBtn">Qo‘shish</button>
+          <button class="btn" id="seedBtn">Demo tasklar</button>
+          <button class="btn danger" id="clearBtn">Hammasini o‘chirish</button>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="card">
+        <h2>Tasklar</h2>
+        <p class="muted">Bajarilganini checkbox bilan belgilang.</p>
+
+        <div class="list" id="taskList"></div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="card">
+        <h2>Status / Log</h2>
+        <p class="muted">Bu yerda actionlar chiqadi.</p>
+
+        <div class="log" id="logBox">Tayyor...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const taskName = document.getElementById("taskName");
+    const taskPriority = document.getElementById("taskPriority");
+    const addBtn = document.getElementById("addBtn");
+    const seedBtn = document.getElementById("seedBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const taskList = document.getElementById("taskList");
+    const logBox = document.getElementById("logBox");
+    const screenChip = document.getElementById("screenChip");
+    const colChip = document.getElementById("colChip");
+
+    const STORAGE_KEY = "mini_tasks_v1";
+
+    function log(text){
+      const time = new Date().toLocaleTimeString();
+      logBox.textContent = `[${time}] ${text}\n\n` + logBox.textContent;
+    }
+
+    function loadTasks(){
+      try{
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveTasks(tasks){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function getPriorityLabel(p){
+      if(p === "high") return "High";
+      if(p === "low") return "Low";
+      return "Medium";
+    }
+
+    function render(){
+      const tasks = loadTasks();
+      taskList.innerHTML = "";
+
+      if(tasks.length === 0){
+        taskList.innerHTML = `<p class="muted">Hozircha task yo‘q. Yangi task qo‘shing.</p>`;
+        return;
+      }
+
+      tasks.forEach((t) => {
+        const el = document.createElement("div");
+        el.className = "task";
+
+        const badgeClass = t.done ? "badge ok" : "badge wait";
+        const badgeText = t.done ? "Done" : "Active";
+
+        el.innerHTML = `
+          <div class="left">
+            <input type="checkbox" ${t.done ? "checked" : ""} />
+            <div class="text">
+              <div class="name">${t.name}</div>
+              <div class="meta">Priority: ${getPriorityLabel(t.priority)} • ${new Date(t.created_at).toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="${badgeClass}">${badgeText}</div>
+        `;
+
+        const checkbox = el.querySelector("input[type='checkbox']");
+        checkbox.addEventListener("change", () => {
+          const all = loadTasks();
+          const idx = all.findIndex(x => x.id === t.id);
+          if(idx !== -1){
+            all[idx].done = checkbox.checked;
+            saveTasks(all);
+            log(`Task "${all[idx].name}" -> ${all[idx].done ? "Done" : "Active"}`);
+            render();
+          }
+        });
+
+        taskList.appendChild(el);
+      });
+    }
+
+    function addTask(name, priority){
+      if(!name || name.length < 2){
+        log("Task nomi kamida 2 ta harf bo‘lsin.");
+        return;
+      }
+
+      const tasks = loadTasks();
+      tasks.unshift({
+        id: crypto.randomUUID(),
+        name,
+        priority,
+        done: false,
+        created_at: new Date().toISOString()
+      });
+
+      saveTasks(tasks);
+      log(`Qo‘shildi: "${name}" (${getPriorityLabel(priority)})`);
+      render();
+    }
+
+    function seedDemo(){
+      const demo = [
+        { name: "Aiogram project boshlash", priority: "high" },
+        { name: "Django REST API yozish", priority: "medium" },
+        { name: "Frontend responsive qilish", priority: "low" }
+      ];
+      demo.forEach(d => addTask(d.name, d.priority));
+      log("Demo tasklar qo‘shildi.");
+    }
+
+    function clearAll(){
+      localStorage.removeItem(STORAGE_KEY);
+      log("Hamma tasklar o‘chirildi.");
+      render();
+    }
+
+    function updateChips(){
+      const w = window.innerWidth;
+      let grid = "1 col";
+      if(w >= 1024) grid = "3 col";
+      else if(w >= 768) grid = "2 col";
+
+      screenChip.textContent = `Screen: ${w}px`;
+      colChip.textContent = `Grid: ${grid}`;
+    }
+
+    addBtn.addEventListener("click", () => {
+      addTask(taskName.value.trim(), taskPriority.value);
+      taskName.value = "";
+      taskName.focus();
+    });
+
+    seedBtn.addEventListener("click", seedDemo);
+    clearBtn.addEventListener("click", clearAll);
+
+    window.addEventListener("resize", updateChips);
+
+    // Start
+    updateChips();
+    render();
+    log("App ishga tushdi.");
+  </script>
+</body>
+</html>
